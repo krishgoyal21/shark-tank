@@ -1,0 +1,23 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+enum UserRole { SUPER_ADMIN ADMIN TEAM JUDGE CORE_TEAM }
+enum RoundStatus { DRAFT READY LIVE VOTING EVALUATION COMPLETED }
+enum TeamStatus { PENDING VERIFIED QUALIFIED ELIMINATED }
+model User { id String @id @default(cuid()) email String @unique passwordHash String role UserRole createdAt DateTime @default(now()) auditLogs AuditLog[] notifications Notification[] }
+model Team { id String @id @default(cuid()) teamId String? @unique name String college String status TeamStatus @default(PENDING) createdAt DateTime @default(now()) members TeamMember[] payments Payment[] assignments ChallengeAssignment[] submissions Submission[] peerScores PeerScore[] notifications Notification[] }
+model TeamMember { id String @id @default(cuid()) name String email String? phone String? isLeader Boolean @default(false) teamId String team Team @relation(fields:[teamId],references:[id],onDelete:Cascade) }
+model Round { id String @id @default(cuid()) number Int @unique name String status RoundStatus @default(DRAFT) judgeWeight Int peerWeight Int? coreWeight Int? startsAt DateTime? endsAt DateTime? challenges Challenge[] submissions Submission[] judgeAssignments JudgeAssignment[] peerAssignments PeerAssignment[] leaderboard Leaderboard[] coreScores CoreTeamScore[] }
+model Challenge { id String @id @default(cuid()) industry String problem String customer String constraint String roundId String round Round @relation(fields:[roundId],references:[id]) assignments ChallengeAssignment[] }
+model ChallengeAssignment { id String @id @default(cuid()) teamId String challengeId String lockedAt DateTime? team Team @relation(fields:[teamId],references:[id]) challenge Challenge @relation(fields:[challengeId],references:[id]) @@unique([teamId,challengeId]) }
+model Submission { id String @id @default(cuid()) teamId String roundId String response String strategy String rationale String submittedAt DateTime? locked Boolean @default(false) team Team @relation(fields:[teamId],references:[id]) round Round @relation(fields:[roundId],references:[id]) judgeScores JudgeScore[] }
+model Judge { id String @id @default(cuid()) userId String @unique displayName String assignments JudgeAssignment[] scores JudgeScore[] }
+model JudgeAssignment { id String @id @default(cuid()) judgeId String roundId String teamId String judge Judge @relation(fields:[judgeId],references:[id]) round Round @relation(fields:[roundId],references:[id]) @@unique([judgeId,roundId,teamId]) }
+model JudgeScore { id String @id @default(cuid()) judgeId String submissionId String total Float lockedAt DateTime? criteria Json judge Judge @relation(fields:[judgeId],references:[id]) submission Submission @relation(fields:[submissionId],references:[id]) @@unique([judgeId,submissionId]) }
+model PeerAssignment { id String @id @default(cuid()) evaluatorTeamId String evaluatedTeamId String roundId String round Round @relation(fields:[roundId],references:[id]) score PeerScore? @@unique([evaluatorTeamId,evaluatedTeamId,roundId]) }
+model PeerScore { id String @id @default(cuid()) assignmentId String @unique evaluatorTeamId String total Float createdAt DateTime @default(now()) assignment PeerAssignment @relation(fields:[assignmentId],references:[id]) evaluator Team @relation(fields:[evaluatorTeamId],references:[id]) }
+model Leaderboard { id String @id @default(cuid()) roundId String teamId String score Float rank Int status TeamStatus round Round @relation(fields:[roundId],references:[id]) @@unique([roundId,teamId]) }
+model Notification { id String @id @default(cuid()) userId String? teamId String? message String readAt DateTime? createdAt DateTime @default(now()) user User? @relation(fields:[userId],references:[id]) team Team? @relation(fields:[teamId],references:[id]) }
+model AuditLog { id String @id @default(cuid()) actorId String action String target String metadata Json? createdAt DateTime @default(now()) actor User @relation(fields:[actorId],references:[id]) }
+model Payment { id String @id @default(cuid()) teamId String transactionId String @unique proofUrl String status String verifiedAt DateTime? team Team @relation(fields:[teamId],references:[id]) }
+model EventSetting { id String @id @default(cuid()) key String @unique value Json updatedAt DateTime @updatedAt }
+model CoreTeamScore { id String @id @default(cuid()) roundId String teamId String scorerUserId String total Float lockedAt DateTime? round Round @relation(fields:[roundId],references:[id]) @@unique([roundId,teamId,scorerUserId]) }
