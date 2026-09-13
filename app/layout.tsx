@@ -7,6 +7,7 @@ import "./motion.css";
 import "./bomb-theme.css";
 import "./cursor.css";
 import "./responsive-fixes.css";
+import "./contrast-fixes.css";
 
 export const metadata: Metadata = {
   title: "MERI E-Cell Shark Tank — From Idea to Investment",
