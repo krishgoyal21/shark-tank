@@ -3,6 +3,7 @@ import "./globals.css";
 import "./event.css";
 import "./dashboard.css";
 import "./auth.css";
+import "./motion.css";
 
 export const metadata: Metadata = {
   title: "MERI E-Cell Shark Tank — From Idea to Investment",
