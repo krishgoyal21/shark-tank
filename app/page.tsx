@@ -5,7 +5,7 @@ import {useEffect,useState} from "react";
 import {EventSections} from "@/components/event/EventSections";
 import {MotionSystem} from "@/components/animations/MotionSystem";
 const stats=[["2","DAYS"],["5","ROUNDS"],["50–70","TEAMS"],["3–4","MEMBERS / TEAM"],["₹600","PER TEAM"]];
-export default function Home(){const[open,setOpen]=useState(false);const[loaded,setLoaded]=useState(false);useEffect(()=>setLoaded(true),[]);return <main>
+export default function Home(){const[open,setOpen]=useState(false);const[loaded,setLoaded]=useState(false);useEffect(()=>setLoaded(true),[]);return <main className="marketing-root">
 <MotionSystem/>
 {!loaded&&<div className="loader"><div className="fin-mark"/><span>ENTERING THE TANK</span></div>}
 <header className="nav-shell"><Link href="#home" className="brand"><span className="brand-mark">M</span><span>MERI <b>E-CELL</b></span></Link><nav className={open?"nav-links open":"nav-links"} aria-label="Primary navigation">{[["Home","#home"],["About","#about"],["Rounds","#rounds"],["How It Works","#journey"],["Scoring","#scoring"],["Leaderboard","#leaderboard"],["FAQ","#faq"]].map(([n,h])=><a onClick={()=>setOpen(false)} href={h} key={n}>{n}</a>)}</nav><div className="nav-actions"><Link href="/login" className="text-link">LOGIN</Link><Link href="/register" className="button button-sm">REGISTER NOW <ArrowRight size={15}/></Link></div><button className="menu" onClick={()=>setOpen(!open)} aria-label="Toggle navigation"><Menu/></button></header>
