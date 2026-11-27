@@ -1,1 +1,7 @@
-@media(min-width:901px){.marketing-root .deal-card{left:48vw;right:auto;bottom:96px}.marketing-root .hero-desc{right:4vw;width:min(28vw,360px)}}@media(min-width:641px) and (max-width:900px){.marketing-root .deal-card{display:block;left:24px;right:auto;bottom:118px;width:250px}.marketing-root .hero-desc{left:310px;right:24px;bottom:145px;width:auto;max-width:none}.marketing-root .hero-actions{left:310px;bottom:88px}.marketing-root .battle-line{left:310px;bottom:258px}}@media(max-width:740px) and (min-width:641px){.marketing-root .deal-card{width:220px}.marketing-root .hero-desc,.marketing-root .hero-actions,.marketing-root .battle-line{left:275px}}
+/* Responsive layout rules handled cleanly via CSS Grid in bomb-theme.css */
+@media(min-width:991px){
+  .marketing-root .hero {
+    min-height: 100svh;
+  }
+}
+

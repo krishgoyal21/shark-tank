@@ -10,8 +10,8 @@ import "./responsive-fixes.css";
 import "./contrast-fixes.css";
 
 export const metadata: Metadata = {
-  title: "MERI E-Cell Shark Tank — From Idea to Investment",
-  description: "A two-day inter-college entrepreneurship battle by MERI E-Cell.",
+  title: "STARTUP FEST 2027",
+  description: "STARTUP FEST 2027 — A two-day inter-college entrepreneurship battle on 28 & 29 January 2027.",
   other: {
     "codex-preview": "development",
   },
